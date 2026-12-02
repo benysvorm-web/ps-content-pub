@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'PS-Content-Publisher-Android-Source-v1.0.0.zip'
+      - '*.zip'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -37,7 +37,9 @@ jobs:
       - name: Extract Android source
         run: |
           mkdir -p work
-          unzip -q PS-Content-Publisher-Android-Source-v1.0.0.zip -d work
+          SOURCE_ZIP=$(find . -maxdepth 1 -type f -name '*.zip' | head -n 1)
+          test -n "$SOURCE_ZIP"
+          unzip -q "$SOURCE_ZIP" -d work
           test -f work/PSContentPublisherAndroid/app/build.gradle.kts
 
       - name: Build debug APK
